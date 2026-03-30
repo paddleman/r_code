@@ -1,0 +1,119 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Annual Peak Instantaneous Flow",
+    "subtitle": "Station: {STATION_NUMBER} - Distribution: {DISTRIBUTION}",
+    "fontSize": 16,
+    "anchor": "start"
+  },
+  "width": 600,
+  "height": 300,
+  "layer": [
+    {
+      "description": "Confidence interval ribbon",
+      "data": {
+        "name": "confidence_data"
+      },
+      "mark": {
+        "type": "area",
+        "fill": "darkgrey",
+        "fillOpacity": 0.3,
+        "stroke": null
+      },
+      "encoding": {
+        "x": {
+          "field": "nonexceed_prob",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "base": 10,
+            "domain": [0.091, 0.995]
+          },
+          "axis": {
+            "title": "Return period [yrs]",
+            "values": [0.091, 0.2, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995],
+            "labelExpr": "datum.value < 0.1 ? format(1/(1-datum.value), '.1f') : format(1/(1-datum.value), '.0f')"
+          }
+        },
+        "y": {
+          "field": "lower",
+          "type": "quantitative",
+          "scale": {
+            "type": "log",
+            "base": 10
+          },
+          "axis": {
+            "title": "Discharge (m³/s)"
+          }
+        },
+        "y2": {
+          "field": "upper",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "description": "Fitted line",
+      "data": {
+        "name": "confidence_data"
+      },
+      "mark": {
+        "type": "line",
+        "color": "red",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "nonexceed_prob",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "true",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "description": "Data points",
+      "data": {
+        "name": "points_data"
+      },
+      "mark": {
+        "type": "circle",
+        "size": 50,
+        "fill": "black",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "PROB",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "FLOW",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "PROB",
+            "type": "quantitative",
+            "title": "Non-exceedance Probability"
+          },
+          {
+            "field": "FLOW",
+            "type": "quantitative",
+            "title": "Discharge (m³/s)"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "background": "#f7f7f7",
+    "axis": {
+      "gridColor": "white",
+      "gridWidth": 1
+    }
+  }
+}
